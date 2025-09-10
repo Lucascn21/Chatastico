@@ -24,30 +24,7 @@ export const initAI = () => {
   }
 };
 
-const getContextFromLog = () => {
-  try {
-    const logContent = fs.readFileSync(CONFIG.LOGGING.FILE, "utf8");
-    const lines = logContent.trim().split("\n");
-
-    const messageLines = lines
-      .filter((line) => line.includes("Type: MESSAGE"))
-      .slice(-CONFIG.AI.MAX_HISTORY);
-
-    return messageLines.map((line) => {
-      const userMatch = line.match(/User: ([^-]+)/);
-      const contentMatch = line.match(/Content: (.+)$/);
-
-      return {
-        nickname: userMatch ? userMatch[1].trim() : "Unknown",
-        message: contentMatch ? contentMatch[1].trim() : "",
-      };
-    });
-  } catch (err) {
-    console.log("Error leyendo historial para CatBot:", err.message);
-    return [];
-  }
-};
-
+// Verificar si la IA debe responder (ahora responde a TODOS los mensajes)
 const shouldRespond = (message, sender) => {
   if (sender === CONFIG.AI.NICKNAME) return false;
   
@@ -117,7 +94,7 @@ export const processMessage = async (
 ) => {
   if (!CONFIG.AI.ENABLED || !model) return;
 
-  if (!shouldRespond(message, sender, currentUsers)) return;
+  if (!shouldRespond(message, sender)) return;
 
   if (isProcessing) {
     console.log(`🐱 CatBot ocupado, ignorando mensaje de ${sender}: "${message}"`);
@@ -127,11 +104,9 @@ export const processMessage = async (
   try {
     isProcessing = true;
 
-    const context = getContextFromLog();
-
     broadcastFunction(CONFIG.AI.NICKNAME, "🐱 miau...");
 
-    const response = await generateResponse(message, sender, context);
+    const response = await generateResponse(message);
 
     if (response && response.trim()) {
       broadcastFunction(CONFIG.AI.NICKNAME, response.trim());

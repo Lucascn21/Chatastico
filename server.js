@@ -99,8 +99,7 @@ const server = net.createServer((socket) => {
     }
     
     // Procesar mensaje para AI
-    const currentUsers = Array.from(clients.values());
-    processAIMessage(message, senderNickname, currentUsers, broadcastMessage);
+    processAIMessage(message, senderNickname, null, broadcastMessage);
   });
 
   socket.on("close", () => {

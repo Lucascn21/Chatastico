@@ -15,10 +15,7 @@ export const CONFIG = {
   AI: {
     ENABLED: process.env.AI_ENABLED === 'true',
     API_KEY: process.env.GEMINI_API_KEY,
-    NICKNAME: '� CatBot',
-    RESPONSE_DELAY: parseInt(process.env.AI_RESPONSE_DELAY) || 2000,
-    MAX_HISTORY: parseInt(process.env.AI_MAX_HISTORY) || 20,
-    TRIGGERS: ['@bot', '@chatbot', 'chatbot', 'bot', 'ayuda', 'help'],
+    NICKNAME: '🐱 CatBot'
   },
   
   COMMANDS: {
@@ -72,9 +69,5 @@ export const CONFIG = {
       SERVER_STOPPING_SIGINT: 'Servidor cerrado por SIGINT',
       SERVER_STOPPING_SIGTERM: 'Servidor cerrado por SIGTERM'
     }
-  },
+  }
 };
-
-export const getServerAddress = () => {
-  return `${CONFIG.NETWORK.HOST}:${CONFIG.NETWORK.PORT}`;
-}
