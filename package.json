@@ -1,0 +1,14 @@
+{
+  "name": "chatastico",
+  "version": "1.0.0",
+  "description": "Chat TCP simple - Servidor y Cliente",
+  "main": "server.js",
+  "scripts": {
+    "server": "node server.js",
+    "client": "node client.js"
+  },
+  "keywords": ["tcp", "chat", "nodejs"],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
