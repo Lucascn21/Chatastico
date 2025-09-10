@@ -1,7 +1,8 @@
 import net from "net";
 import readline from "readline";
+import { CONFIG } from './config.js';
 
-const client = net.createConnection(3000, "localhost");
+const client = net.createConnection(CONFIG.NETWORK.PORT, CONFIG.NETWORK.HOST);
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -9,8 +10,8 @@ const rl = readline.createInterface({
 });
 
 client.on("connect", () => {
-  console.log("🟢 Conectado al chat! Escribe mensajes:");
-  console.log('(Escribe "exit" para salir)\n');
+  console.log(CONFIG.MESSAGES.CONNECTED);
+  console.log(CONFIG.MESSAGES.PROMPT_INFO + '\n');
   rl.prompt();
 });
 
@@ -24,8 +25,8 @@ client.on("data", (data) => {
 rl.on("line", (input) => {
   const message = input.trim();
 
-  if (message === "exit") {
-    console.log("👋 Desconectando...");
+  if (message === CONFIG.CLIENT.EXIT_COMMAND) {
+    console.log(CONFIG.MESSAGES.DISCONNECTING);
     client.end();
     rl.close();
     return;
@@ -39,12 +40,12 @@ rl.on("line", (input) => {
 });
 
 client.on("error", (err) => {
-  console.log("❌ Error:", err.message);
+  console.log(CONFIG.MESSAGES.ERROR_CONNECTION, err.message);
   rl.close();
 });
 
 client.on("close", () => {
-  console.log("🔴 Cliente desconectado");
+  console.log(CONFIG.MESSAGES.DISCONNECTED);
   rl.close();
   process.exit(0);
 });
