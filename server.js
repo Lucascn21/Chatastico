@@ -1,23 +1,24 @@
 import net from "net";
 
 const PORT = 3000;
-const clients = new Set();
+const clients = new Map();
 
 const server = net.createServer((socket) => {
   console.log("Cliente conectado");
 
-  clients.add(socket);
-  console.dir(socket);
-  console.log(`Total clientes: ${clients.size}`);
+  const nickname = `Cliente${clients.size + 1}`;
+  clients.set(socket, nickname);
+  console.log(`Total clientes: ${clients.size} (${nickname})`);
 
   socket.on("data", (data) => {
     const message = data.toString().trim();
-    console.log(`Mensaje recibido: ${message}`);
+    const senderNickname = clients.get(socket);
+    console.log(`Mensaje recibido de ${senderNickname}: ${message}`);
 
-    clients.forEach((client) => {
+    clients.forEach((nickname, client) => {
       if (client !== socket && !client.destroyed) {
         try {
-          client.write(message + "\n");
+          client.write(`${senderNickname}: ${message}\n`);
         } catch (err) {
           console.log("Error enviando a cliente:", err.message);
           clients.delete(client);
@@ -27,14 +28,15 @@ const server = net.createServer((socket) => {
   });
 
   socket.on("close", () => {
-    console.log("Cliente desconectado");
+    const nickname = clients.get(socket);
+    console.log(`Cliente desconectado: ${nickname}`);
     clients.delete(socket);
     console.log(`Total clientes: ${clients.size}`);
   });
 
   socket.on("error", (err) => {
-    console.log("Error del cliente:", err.code || err.message);
-    clients.delete(socket);
+    const nickname = clients.get(socket);
+    console.log(`Error del cliente ${nickname}:`, err.code || err.message);
   });
 });
 
