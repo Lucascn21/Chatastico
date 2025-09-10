@@ -1,3 +1,6 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
 export const CONFIG = {
   NETWORK: {
     HOST: 'localhost',
@@ -7,6 +10,15 @@ export const CONFIG = {
   CLIENT: {
     NICKNAME_PREFIX: 'Cliente',
     EXIT_COMMAND: 'exit'
+  },
+  
+  AI: {
+    ENABLED: process.env.AI_ENABLED === 'true',
+    API_KEY: process.env.GEMINI_API_KEY,
+    NICKNAME: '� CatBot',
+    RESPONSE_DELAY: parseInt(process.env.AI_RESPONSE_DELAY) || 2000,
+    MAX_HISTORY: parseInt(process.env.AI_MAX_HISTORY) || 20,
+    TRIGGERS: ['@bot', '@chatbot', 'chatbot', 'bot', 'ayuda', 'help'],
   },
   
   COMMANDS: {

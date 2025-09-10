@@ -7,8 +7,16 @@
     "server": "node server.js",
     "client": "node client.js"
   },
-  "keywords": ["tcp", "chat", "nodejs"],
+  "keywords": [
+    "tcp",
+    "chat",
+    "nodejs"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^17.2.2"
+  }
 }

@@ -1,8 +1,18 @@
 import net from "net";
 import { CONFIG } from './config.js';
 import { logMessage, logServer } from './logger.js';
+import { processMessage as processAIMessage } from './ai.js';
 
 const clients = new Map();
+
+const broadcastMessage = (nickname, message, excludeSocket = null) => {
+  const fullMessage = `${nickname}: ${message}`;
+  for (const [socket] of clients) {
+    if (socket !== excludeSocket && !socket.destroyed) {
+      socket.write(fullMessage + '\n');
+    }
+  }
+};
 
 const handleCommand = (socket, message, currentNickname) => {
   const parts = message.split(' ');
@@ -87,6 +97,10 @@ const server = net.createServer((socket) => {
         }
       }
     }
+    
+    // Procesar mensaje para AI
+    const currentUsers = Array.from(clients.values());
+    processAIMessage(message, senderNickname, currentUsers, broadcastMessage);
   });
 
   socket.on("close", () => {
