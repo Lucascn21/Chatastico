@@ -30,6 +30,18 @@ const server = net.createServer((socket) => {
   socket.on("close", () => {
     const nickname = clients.get(socket);
     console.log(`Cliente desconectado: ${nickname}`);
+    
+    const disconnectMessage = `${nickname} se ha desconectado del chat`;
+    clients.forEach((nick, client) => {
+      if (client !== socket && !client.destroyed) {
+        try {
+          client.write(disconnectMessage + '\n');
+        } catch (err) {
+          console.log("Error enviando notificación:", err.message);
+        }
+      }
+    });
+    
     clients.delete(socket);
     console.log(`Total clientes: ${clients.size}`);
   });
