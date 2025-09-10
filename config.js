@@ -1,18 +1,14 @@
-// config.js - Configuración centralizada del chat
 export const CONFIG = {
-  // Configuración de red
   NETWORK: {
     HOST: 'localhost',
     PORT: 3000
   },
   
-  // Configuración de clientes
   CLIENT: {
     NICKNAME_PREFIX: 'Cliente',
     EXIT_COMMAND: 'exit'
   },
   
-  // Comandos del chat
   COMMANDS: {
     PREFIX: '/',
     NICK: '/nick',
@@ -20,7 +16,6 @@ export const CONFIG = {
     HELP: '/help'
   },
   
-  // Mensajes del sistema
   MESSAGES: {
     CONNECTED: '🟢 Conectado al chat! Escribe mensajes:',
     DISCONNECTING: '👋 Desconectando...',
@@ -30,7 +25,6 @@ export const CONFIG = {
     ERROR_SENDING: 'Error enviando a cliente:',
     ERROR_CONNECTION: 'Error de conexión:',
     
-    // Mensajes de comandos
     NICK_CHANGED: (oldNick, newNick) => `Tu nick cambió de "${oldNick}" a "${newNick}"`,
     NICK_CHANGED_BROADCAST: (oldNick, newNick) => `${oldNick} cambió su nick a ${newNick}`,
     NICK_INVALID: 'Uso: /nick <nuevoNombre>',
@@ -41,13 +35,11 @@ export const CONFIG = {
   /help - Mostrar esta ayuda`
   },
   
-  // Configuración de logging
   LOGGING: {
     ENABLED: true,
     FILE: './logs/chat.log',
-    DETAILED: true, // Incluir detalles como IP, timestamp, etc.
+    DETAILED: true,
     
-    // Types de logging
     TYPES: {
       CONNECT: 'CONNECT',
       DISCONNECT: 'DISCONNECT',
@@ -61,7 +53,6 @@ export const CONFIG = {
       ERROR: 'ERROR'
     },
     
-    // Content messages estándar
     CONTENT: {
       USER_CONNECTED: 'connected',
       USER_DISCONNECTED: 'disconnected',
@@ -70,15 +61,8 @@ export const CONFIG = {
       SERVER_STOPPING_SIGTERM: 'Servidor cerrado por SIGTERM'
     }
   },
-  
-  // Configuración del servidor
-  SERVER: {
-    MAX_CLIENTS: 100, // Por si quieres limitar
-    HEARTBEAT_INTERVAL: 30000 // Para futuro ping/pong
-  }
 };
 
-// Función helper para obtener la dirección completa
 export const getServerAddress = () => {
   return `${CONFIG.NETWORK.HOST}:${CONFIG.NETWORK.PORT}`;
 }

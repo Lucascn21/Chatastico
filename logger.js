@@ -1,4 +1,3 @@
-// logger.js - Sistema de logging para el chat
 import fs from 'fs';
 import { CONFIG } from './config.js';
 
