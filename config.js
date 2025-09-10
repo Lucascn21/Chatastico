@@ -22,7 +22,8 @@ export const CONFIG = {
     PREFIX: '/',
     NICK: '/nick',
     LIST: '/list',
-    HELP: '/help'
+    HELP: '/help',
+    RESUME: '/resume'
   },
   
   MESSAGES: {
@@ -40,7 +41,8 @@ export const CONFIG = {
     USERS_ONLINE: (count) => `👥 Usuarios conectados (${count}):`,
     HELP_TEXT: `📋 Comandos disponibles:
   /nick <nombre> - Cambiar tu nickname
-  /list - Ver usuarios conectados  
+  /list - Ver usuarios conectados
+  /resume - Obtener resumen del chat con IA
   /help - Mostrar esta ayuda`
   },
   
@@ -56,6 +58,7 @@ export const CONFIG = {
       COMMAND_NICK: 'NICK_CHANGE',
       COMMAND_LIST: 'LIST_USERS', 
       COMMAND_HELP: 'HELP_REQUEST',
+      COMMAND_RESUME: 'RESUME_REQUEST',
       COMMAND_UNKNOWN: 'UNKNOWN_CMD',
       SERVER_START: 'START',
       SERVER_STOP: 'STOP',

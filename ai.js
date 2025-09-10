@@ -126,4 +126,56 @@ export const processMessage = async (
   }
 };
 
+// Función para generar resumen del log
+export const generateSummary = async () => {
+  if (!model) {
+    return "🐱 CatBot no está disponible para hacer resúmenes, miau";
+  }
+
+  if (isProcessing) {
+    return "🐱 CatBot está ocupado procesando otro mensaje, miau";
+  }
+
+  try {
+    isProcessing = true;
+
+    // Leer el archivo de log
+    if (!fs.existsSync(CONFIG.LOGGING.FILE)) {
+      return "🐱 No hay log del chat para resumir todavía, miau";
+    }
+
+    const logContent = fs.readFileSync(CONFIG.LOGGING.FILE, 'utf8');
+    const lines = logContent.split('\n').filter(line => line.trim());
+    
+    // Tomar las últimas 50 líneas para no sobrecargar
+    const recentLines = lines.slice(-50);
+    
+    if (recentLines.length === 0) {
+      return "🐱 El log está vacío, no hay nada que resumir, miau";
+    }
+
+    const prompt = `Eres un gato inteligente que hace resúmenes de conversaciones de chat. 
+    Analiza este log de chat y crea un resumen divertido y útil desde la perspectiva de un gato.
+    Incluye: temas principales, usuarios más activos, momentos interesantes.
+    Responde solo con emoji de gatos y en un tono juguetón felino.
+    
+    Log del chat:
+    ${recentLines.join('\n')}
+    
+    Haz un resumen conciso y divertido:`;
+
+    const result = await model.generateContent(prompt);
+    const response = result.response;
+    const text = response.text();
+    
+    return `🐱 **Resumen del Chat** 🐱\n${text}`;
+
+  } catch (error) {
+    console.error("Error generando resumen:", error.message);
+    return "🐱 Error generando resumen del chat, miau... algo salió mal";
+  } finally {
+    isProcessing = false;
+  }
+};
+
 initAI();

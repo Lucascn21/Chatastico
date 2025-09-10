@@ -1,7 +1,7 @@
 import net from "net";
 import { CONFIG } from './config.js';
 import { logMessage, logServer } from './logger.js';
-import { processMessage as processAIMessage } from './ai.js';
+import { processMessage as processAIMessage, generateSummary } from './ai.js';
 
 const clients = new Map();
 
@@ -14,7 +14,7 @@ const broadcastMessage = (nickname, message, excludeSocket = null) => {
   }
 };
 
-const handleCommand = (socket, message, currentNickname) => {
+const handleCommand = async (socket, message, currentNickname) => {
   const parts = message.split(' ');
   const command = parts[0];
   
@@ -59,6 +59,20 @@ const handleCommand = (socket, message, currentNickname) => {
       logMessage(socket, currentNickname, 'requested help', CONFIG.LOGGING.TYPES.COMMAND_HELP);
       break;
       
+    case CONFIG.COMMANDS.RESUME:
+      socket.write("🐱 Generando resumen del chat...\n");
+      
+      try {
+        const summary = await generateSummary();
+        socket.write(summary + '\n');
+      } catch (error) {
+        socket.write("🐱 Error generando resumen, miau...\n");
+        console.error("Error en comando resumen:", error.message);
+      }
+      
+      logMessage(socket, currentNickname, 'requested chat summary', CONFIG.LOGGING.TYPES.COMMAND_RESUMEN);
+      break;
+      
     default:
       socket.write(`❌ Comando desconocido: ${command}\n${CONFIG.MESSAGES.HELP_TEXT}\n`);
       
@@ -75,13 +89,13 @@ const server = net.createServer((socket) => {
   
   logMessage(socket, nickname, CONFIG.LOGGING.CONTENT.USER_CONNECTED, CONFIG.LOGGING.TYPES.CONNECT);
 
-  socket.on("data", (data) => {
+  socket.on("data", async (data) => {
     const message = data.toString().trim();
     const senderNickname = clients.get(socket);
     console.log(`Mensaje recibido de ${senderNickname}: ${message}`);
     
     if (message.startsWith(CONFIG.COMMANDS.PREFIX)) {
-      handleCommand(socket, message, senderNickname);
+      await handleCommand(socket, message, senderNickname);
       return;
     }
     
@@ -98,7 +112,6 @@ const server = net.createServer((socket) => {
       }
     }
     
-    // Procesar mensaje para AI
     processAIMessage(message, senderNickname, null, broadcastMessage);
   });
 
